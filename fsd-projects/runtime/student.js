@@ -30,15 +30,20 @@ function generateLevel() {
 function create(obj) {
   // TODO 4: Create a game object based on its type and kind
   if (obj.type === "obstacle") {
-    makeObstacle();
+    console.log(obj);
+    makeObstacle(obj);
   } else if (obj.type === "enemy") {
-    makeEnemy();
+    console.log(obj);
+    (obj);
   } else if (obj.type === "powerup") {
-    makePowerup();
+    console.log(obj);
+    makePowerup(obj);
   } else if (obj.type === "goal") {
-    makeGoal();
+    console.log(obj);
+    makeGoal(obj);
   } else if (obj.type === "platform") {
-    makePlatform();
+    console.log(obj);
+    makePlatform(obj);
   }
 }
 
@@ -46,18 +51,18 @@ function filterObjects(type) {
   // TODO 5: Return only the game objects of the specified type
   var matches = [];
   for (var i = 0; i < gameObjects.length; i++) {
-    if (type === obj.type) {
+    if (type === gameObjects.type) {
       matches.push(i);
     }
   }
   return matches;
 }
 
-function moveGameObjects(objectList) {
+function moveGameObjects(gameObjects) {
   // TODO 6: Move all game objects of a single type based on speeds
-  for (var i = 0; i < objectList.length; i++) {
-    var currentObject = objectList[i];
-    currentObject += speedX - currentLevel.speed;
+  for (var i = 0; i < gameObjects.length; i++) {
+    var objectInstance = gameObjects[i];
+    objectInstance.x += objectInstance.speedX - currentLevel.speed;
   }
 }
 
