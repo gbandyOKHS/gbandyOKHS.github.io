@@ -16,7 +16,7 @@ const HUD_SETTINGS = {
   textFont: "20px Arial",
   levelPosition: { x: 20, y: 30 },
   scorePosition: { x: 200, y: 30 },
-  healthBarPosition: { x: 400, y: 15 },
+  healthBarPosition: { x: 400, y: 30 },
   healthBarSize: { width: 300, height: 25 },
   healthBarBorderColor: "black",
   healthBarFillColor: "green",
@@ -30,7 +30,7 @@ const HUD_SETTINGS = {
 
 // setup variables
 const gravity = 0.5; // how much is subtracted from speedY each frame
-const playerJumpStrength = 20; // this is subtracted from the speedY each jump
+const playerJumpStrength = 12; // this is subtracted from the speedY each jump
 
 const projectileSpeed = 18; // the speed of projectiles
 const projectileDamage = 1; // how much damage a projectile does to an enemy

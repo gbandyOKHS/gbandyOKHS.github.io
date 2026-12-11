@@ -30,19 +30,14 @@ function generateLevel() {
 function create(obj) {
   // TODO 4: Create a game object based on its type and kind
   if (obj.type === "obstacle") {
-    console.log(obj);
     makeObstacle(obj);
   } else if (obj.type === "enemy") {
-    console.log(obj);
-    (obj);
+    makeEnemy(obj);
   } else if (obj.type === "powerup") {
-    console.log(obj);
     makePowerup(obj);
   } else if (obj.type === "goal") {
-    console.log(obj);
     makeGoal(obj);
   } else if (obj.type === "platform") {
-    console.log(obj);
     makePlatform(obj);
   }
 }
@@ -51,8 +46,8 @@ function filterObjects(type) {
   // TODO 5: Return only the game objects of the specified type
   var matches = [];
   for (var i = 0; i < gameObjects.length; i++) {
-    if (type === gameObjects.type) {
-      matches.push(i);
+    if (type === gameObjects[i].type) {
+      matches.push(gameObjects[i]);
     }
   }
   return matches;
